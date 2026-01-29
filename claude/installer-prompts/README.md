@@ -58,6 +58,49 @@ Think of them as "installation wizards" for Claude that can be run conversationa
 - Test with: `~/.claude/tools/test-sonarqube-access.sh`
 - Use globally across all projects
 
+**Recommended User Prompts (Post-Install)**:
+
+After installation, try these prompts with Claude Code to get started:
+
+**Getting Started**:
+- "Activate the SonarQube Pro agent and show me what you can do"
+- "Test my SonarQube access and list my available projects"
+- "Help me understand how to use the SonarQube Pro agent"
+
+**Coverage Analysis**:
+- "What's the test coverage for [file-path] in PR [number]?"
+- "Show me all uncovered lines in [file-path]"
+- "Calculate the SonarQube coverage for [file-path] in PR [number]"
+- "Compare Jest coverage vs SonarQube coverage for [file-path]"
+- "What's the overall coverage for project [project-key]?"
+
+**Quality & Issues**:
+- "Check the quality gate status for PR [number]"
+- "Find all critical and blocker issues in project [project-key]"
+- "Show me security vulnerabilities in [project-key]"
+- "What code smells exist in [file-path]?"
+- "List all unresolved bugs in [project-key]"
+
+**Detailed Analysis**:
+- "Why is the coverage for [file-path] lower in SonarQube than in Jest?"
+- "Which branches are untested in [file-path]?"
+- "Show me the coverage breakdown (lines vs conditions) for [file-path]"
+- "What are the most complex functions in [file-path]?"
+- "Analyze the technical debt in [project-key]"
+
+**Workflow Integration**:
+- "Can we merge PR [number]? Check the quality gate"
+- "What needs to be fixed before merging PR [number]?"
+- "Show me coverage trends for [project-key] over the last month"
+- "Which files have the lowest coverage in [project-key]?"
+- "Help me improve coverage for [file-path]"
+
+**Troubleshooting**:
+- "My SonarQube coverage doesn't match my Jest coverage. Why?"
+- "Verify my SonarQube API token is working"
+- "Why can't I see project [project-key]?"
+- "Test the coverage prediction tools"
+
 ---
 
 ## How to Use These Installers
