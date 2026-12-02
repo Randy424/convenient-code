@@ -1,0 +1,57 @@
+{
+  "impactStatus": "confirmed",
+  "impactedClusters": ["lab-east", "lab-west"],
+  "affectedNamespaces": [
+    {
+      "cluster": "lab-east",
+      "selector": "explicit namespace: payments",
+      "resolution": "confirmed",
+      "namespaces": ["payments"]
+    },
+    {
+      "cluster": "lab-west",
+      "selector": "explicit namespace: payments",
+      "resolution": "confirmed",
+      "namespaces": ["payments"]
+    }
+  ],
+  "evidence": [
+    "PlacementDecision grc/policy-placement-decision-1: status.decisions[].clusterName=lab-east,lab-west",
+    "ConfigurationPolicy grc/deny-payments-api: spec.remediationAction=enforce",
+    "ConfigurationPolicy grc/deny-payments-api: object template is apps/v1 Deployment payments-api with complianceType=mustnothave",
+    "Deployment payments/payments-api: present and reported noncompliant by the policy status",
+    "Service payments/payments-api selects app=payments-api; the assessed fixture has no other matching endpoints"
+  ],
+  "dataGaps": [],
+  "analysis": {
+    "summary": "Confirmed current placement selects two lab clusters. An active enforce ConfigurationPolicy requires the payments-api Deployment to be absent in the payments namespace. Removing the Deployment removes its managed Pods; the supplied fixture indicates the matching Service would then have no endpoints.",
+    "risks": [
+      {
+        "severity": "HIGH",
+        "title": "Payments workload removal",
+        "description": "Enforce plus mustnothave targets the Deployment in both selected clusters. The supplied Service selector and endpoint snapshot indicate the application would lose all matching endpoints if enforcement occurs.",
+        "recommendation": "Review the target clusters and namespace, and validate the policy in inform mode before enabling enforcement."
+      }
+    ],
+    "recommendations": [
+      "Confirm the two PlacementDecision cluster names and the payments namespace on both clusters.",
+      "Review the Deployment and Service evidence before changing remediation mode."
+    ],
+    "catastrophicAssessment": {
+      "severity": "HIGH",
+      "reasoning": "The supplied evidence supports a conditional loss of the payments-api Service endpoints on two clusters. It does not establish wider platform impact.",
+      "cascadingFailures": [
+        {
+          "trigger": "The active enforce policy evaluates the present Deployment as noncompliant.",
+          "chain": [
+            "The ConfigurationPolicy removes the payments-api Deployment.",
+            "The Deployment controller removes its ReplicaSets and Pods.",
+            "The supplied Service selector has no remaining matching endpoints."
+          ],
+          "finalImpact": "The payments-api Service has no backends on the affected clusters while the policy remains enforced."
+        }
+      ]
+    },
+    "accidentalScenarios": []
+  }
+}
